@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "PricePulse",
+  "NSCameraUsageDescription": "PricePulse verwendet die Kamera, um Ihre Kassenbons zu fotografieren. Die Bilder werden lokal verarbeitet und verlassen Ihr Gerät nie.",
+  "NSPhotoLibraryUsageDescription": "PricePulse greift auf Ihre Fotos zu, um einen bereits fotografierten Kassenbon zu lesen. Alles bleibt auf Ihrem Gerät.",
+  "NSFaceIDUsageDescription": "PricePulse verwendet Face ID, um die App zu entsperren."
+}

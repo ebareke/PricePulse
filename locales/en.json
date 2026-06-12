@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "PricePulse",
+  "NSCameraUsageDescription": "PricePulse uses the camera to photograph your receipts. Images are processed locally and never leave your device.",
+  "NSPhotoLibraryUsageDescription": "PricePulse accesses your photos to read a receipt you already photographed. Everything stays on your device.",
+  "NSFaceIDUsageDescription": "PricePulse uses Face ID to unlock the app."
+}

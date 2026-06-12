@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# local agent/tooling files (not part of the published project)
+CLAUDE.md
+AGENTS.md
+.claude/

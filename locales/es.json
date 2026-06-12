@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "PricePulse",
+  "NSCameraUsageDescription": "PricePulse usa la cámara para fotografiar sus tiques de compra. Las imágenes se procesan localmente y nunca salen de su dispositivo.",
+  "NSPhotoLibraryUsageDescription": "PricePulse accede a sus fotos para leer un tique ya fotografiado. Todo permanece en su dispositivo.",
+  "NSFaceIDUsageDescription": "PricePulse usa Face ID para desbloquear la aplicación."
+}

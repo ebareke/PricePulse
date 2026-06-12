@@ -1,25 +1,64 @@
 {
   "expo": {
-    "name": "pricepulse",
+    "name": "PricePulse",
     "slug": "pricepulse",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "primaryColor": "#1E6B4F",
+    "locales": {
+      "fr": "./locales/fr.json",
+      "en": "./locales/en.json",
+      "de": "./locales/de.json",
+      "es": "./locales/es.json"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ericbareke.pricepulse",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "fr",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.ericbareke.pricepulse",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#E3F0EA",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "PricePulse utilise l’appareil photo pour photographier vos factures. Les images sont analysées localement et ne quittent jamais votre appareil. / PricePulse uses the camera to photograph your receipts. Images are processed locally and never leave your device.",
+          "photosPermission": "PricePulse accède à vos photos pour lire une facture déjà photographiée. Tout reste sur votre appareil. / PricePulse accesses your photos to read a receipt you already photographed. Everything stays on your device.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "PricePulse utilise Face ID pour déverrouiller l’application. / PricePulse uses Face ID to unlock the app."
+        }
+      ]
+    ]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "PricePulse",
+  "NSCameraUsageDescription": "PricePulse utilise l’appareil photo pour photographier vos factures. Les images sont analysées localement et ne quittent jamais votre appareil.",
+  "NSPhotoLibraryUsageDescription": "PricePulse accède à vos photos pour lire une facture déjà photographiée. Tout reste sur votre appareil.",
+  "NSFaceIDUsageDescription": "PricePulse utilise Face ID pour déverrouiller l’application."
+}
