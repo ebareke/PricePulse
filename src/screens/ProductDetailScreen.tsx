@@ -2,7 +2,8 @@ import React, { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, PrimaryButton, SectionTitle } from '../components/ui';
+import { Button, Card, SectionTitle } from '../components/ui';
+import { TrashIcon } from '../components/icons';
 import { PriceChart } from '../components/PriceChart';
 import { colors, spacing, type } from '../theme';
 import { t } from '../i18n';
@@ -174,7 +175,12 @@ export function ProductDetailScreen({ route, navigation }: Props) {
           ))}
       </Card>
 
-      <PrimaryButton label={t('productDetail.deleteProduct')} onPress={confirmDelete} variant="danger" />
+      <Button
+        label={t('productDetail.deleteProduct')}
+        onPress={confirmDelete}
+        variant="danger"
+        icon={<TrashIcon />}
+      />
     </ScrollView>
   );
 }

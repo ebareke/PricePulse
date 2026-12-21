@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import {
   Alert,
   Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
   Switch,
@@ -13,7 +12,8 @@ import {
 import * as LocalAuthentication from 'expo-local-authentication';
 import Constants from 'expo-constants';
 import { useFocusEffect } from '@react-navigation/native';
-import { Card, PrimaryButton, SectionTitle } from '../components/ui';
+import { Button, Card, Chip, SectionTitle } from '../components/ui';
+import { DownloadIcon, UploadIcon } from '../components/icons';
 import { colors, radii, spacing, type } from '../theme';
 import { t } from '../i18n';
 import { useApp } from '../state/AppContext';
@@ -110,24 +110,13 @@ export function SettingsScreen() {
               ['es', t('settings.languageEs')],
             ] as const
           ).map(([value, label]) => (
-            <Pressable
+            <Chip
               key={value}
-              style={[
-                styles.langChip,
-                { flexBasis: '30%' },
-                settings.language === value && styles.langChipActive,
-              ]}
+              label={label}
+              selected={settings.language === value}
               onPress={() => updateSettings({ language: value })}
-            >
-              <Text
-                style={[
-                  styles.langLabel,
-                  settings.language === value && styles.langLabelActive,
-                ]}
-              >
-                {label}
-              </Text>
-            </Pressable>
+              style={{ flexBasis: '30%', flexGrow: 1 }}
+            />
           ))}
         </View>
       </Card>
@@ -145,24 +134,13 @@ export function SettingsScreen() {
               ['CHF', 'CHF'],
             ] as const
           ).map(([value, label]) => (
-            <Pressable
+            <Chip
               key={value}
-              style={[
-                styles.langChip,
-                { flexBasis: '30%' },
-                settings.currency === value && styles.langChipActive,
-              ]}
+              label={label}
+              selected={settings.currency === value}
               onPress={() => updateSettings({ currency: value })}
-            >
-              <Text
-                style={[
-                  styles.langLabel,
-                  settings.currency === value && styles.langLabelActive,
-                ]}
-              >
-                {label}
-              </Text>
-            </Pressable>
+              style={{ flexBasis: '30%', flexGrow: 1 }}
+            />
           ))}
         </View>
       </Card>
@@ -189,16 +167,18 @@ export function SettingsScreen() {
             {t('settings.statsBody', stats)}
           </Text>
         )}
-        <PrimaryButton
+        <Button
           label={t('settings.exportBackup')}
           onPress={() => setPassphraseMode('export')}
           disabled={busy}
+          icon={<DownloadIcon />}
         />
-        <PrimaryButton
+        <Button
           label={t('settings.importBackup')}
           onPress={() => setPassphraseMode('import')}
           disabled={busy}
           variant="ghost"
+          icon={<UploadIcon />}
         />
         <Text style={[type.caption, { color: colors.warning }]}>
           {t('settings.importWarning')}
@@ -234,22 +214,22 @@ export function SettingsScreen() {
               autoCapitalize="none"
             />
             <View style={styles.modalButtons}>
-              <Pressable
-                style={styles.modalButton}
+              <Button
+                label={t('settings.cancel')}
                 onPress={() => {
                   setPassphraseMode(null);
                   setPassphrase('');
                 }}
-              >
-                <Text style={{ color: colors.textMuted, fontWeight: '600' }}>
-                  {t('settings.cancel')}
-                </Text>
-              </Pressable>
-              <Pressable style={styles.modalButton} onPress={confirmPassphrase}>
-                <Text style={{ color: colors.accent, fontWeight: '700' }}>
-                  {t('settings.continue')}
-                </Text>
-              </Pressable>
+                variant="ghost"
+                size="sm"
+                fullWidth={false}
+              />
+              <Button
+                label={t('settings.continue')}
+                onPress={confirmPassphrase}
+                size="sm"
+                fullWidth={false}
+              />
             </View>
           </View>
         </View>
@@ -263,17 +243,6 @@ const styles = StyleSheet.create({
   content: { padding: spacing.m, paddingBottom: spacing.xl },
   title: { ...type.title, marginBottom: spacing.m },
   langRow: { flexDirection: 'row', gap: spacing.s },
-  langChip: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radii.s,
-    paddingVertical: 8,
-    alignItems: 'center',
-  },
-  langChipActive: { backgroundColor: colors.accent, borderColor: colors.accent },
-  langLabel: { fontSize: 14, color: colors.text },
-  langLabelActive: { color: '#FFF', fontWeight: '600' },
   switchRow: { flexDirection: 'row', alignItems: 'center' },
   modalBackdrop: {
     flex: 1,
@@ -302,5 +271,4 @@ const styles = StyleSheet.create({
     gap: spacing.l,
     marginTop: spacing.m,
   },
-  modalButton: { paddingVertical: 8, paddingHorizontal: 4 },
 });

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { PrimaryButton } from '../components/ui';
+import { Button } from '../components/ui';
+import { LockIcon } from '../components/icons';
 import { colors, spacing, type } from '../theme';
 import { t } from '../i18n';
 
@@ -35,7 +36,7 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
         </Text>
       )}
       <View style={{ width: '70%' }}>
-        <PrimaryButton label={t('lock.unlock')} onPress={authenticate} />
+        <Button label={t('lock.unlock')} onPress={authenticate} icon={<LockIcon />} size="lg" />
       </View>
     </View>
   );

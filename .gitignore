@@ -2,6 +2,7 @@
 
 # dependencies
 node_modules/
+node_modules
 
 # Expo
 .expo/
@@ -28,6 +29,8 @@ yarn-error.*
 
 # macOS
 .DS_Store
+._*
+.AppleDouble
 *.pem
 
 # local env files

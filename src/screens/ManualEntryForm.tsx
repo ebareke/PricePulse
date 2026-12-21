@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { PrimaryButton } from '../components/ui';
+import { Button, Chip } from '../components/ui';
+import { SaveIcon } from '../components/icons';
 import { colors, radii, spacing, type } from '../theme';
 import { t } from '../i18n';
 import { useApp } from '../state/AppContext';
@@ -116,18 +117,15 @@ export function ManualEntryForm() {
       <Text style={styles.label}>{t('manual.category')}</Text>
       <View style={styles.chips}>
         {CATEGORY_KEYS.map((key) => (
-          <Pressable
+          <Chip
             key={key}
-            style={[styles.chip, category === key && styles.chipActive]}
+            label={t(`categories.${key}`)}
+            selected={category === key}
             onPress={() => {
               setCategory(key);
               setCategoryTouched(true);
             }}
-          >
-            <Text style={[styles.chipLabel, category === key && styles.chipLabelActive]}>
-              {t(`categories.${key}`)}
-            </Text>
-          </Pressable>
+          />
         ))}
       </View>
 
@@ -142,9 +140,7 @@ export function ManualEntryForm() {
       {stores.length > 0 && !storeName && (
         <View style={styles.chips}>
           {stores.slice(0, 6).map((s) => (
-            <Pressable key={s.id} style={styles.chip} onPress={() => setStoreName(s.name)}>
-              <Text style={styles.chipLabel}>{s.name}</Text>
-            </Pressable>
+            <Chip key={s.id} label={s.name} onPress={() => setStoreName(s.name)} />
           ))}
         </View>
       )}
@@ -182,7 +178,7 @@ export function ManualEntryForm() {
         autoCapitalize="none"
       />
 
-      <PrimaryButton label={t('manual.save')} onPress={save} />
+      <Button label={t('manual.save')} onPress={save} icon={<SaveIcon />} />
     </View>
   );
 }
@@ -201,17 +197,6 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-  chip: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    backgroundColor: colors.surface,
-  },
-  chipActive: { backgroundColor: colors.accent, borderColor: colors.accent },
-  chipLabel: { fontSize: 13, color: colors.text },
-  chipLabelActive: { color: '#FFF', fontWeight: '600' },
   suggestion: {
     backgroundColor: colors.accentSoft,
     borderRadius: radii.s,

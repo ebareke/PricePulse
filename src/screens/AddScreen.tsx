@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
-import { Card } from '../components/ui';
-import { colors, radii, spacing, type } from '../theme';
+import { Button, Card } from '../components/ui';
+import { CameraIcon, ImageIcon } from '../components/icons';
+import { colors, spacing, type } from '../theme';
 import { t, systemDateOrder } from '../i18n';
 import { isOcrAvailable, recognizeText } from '../services/ocr';
 import { parseReceipt } from '../domain/receiptParser';
@@ -15,13 +16,16 @@ import type { RootStackParamList } from '../navigation/types';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
+/** Which scan action is in flight, so the spinner appears on that button. */
+type ScanSource = 'camera' | 'library';
+
 export function AddScreen() {
   const navigation = useNavigation<Nav>();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<ScanSource | null>(null);
   const ocrReady = isOcrAvailable();
 
-  async function processImage(uri: string) {
-    setBusy(true);
+  async function processImage(uri: string, source: ScanSource) {
+    setBusy(source);
     try {
       const text = await recognizeText(uri);
       const parsed = parseReceipt(text, { dateOrder: systemDateOrder() });
@@ -40,7 +44,7 @@ export function AddScreen() {
     } catch {
       Alert.alert(t('common.error'), t('add.ocrFailed'));
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -49,7 +53,7 @@ export function AddScreen() {
     if (!perm.granted) return;
     const result = await ImagePicker.launchCameraAsync({ quality: 1 });
     if (!result.canceled && result.assets?.[0]?.uri) {
-      await processImage(result.assets[0].uri);
+      await processImage(result.assets[0].uri, 'camera');
     }
   }
 
@@ -59,7 +63,7 @@ export function AddScreen() {
       quality: 1,
     });
     if (!result.canceled && result.assets?.[0]?.uri) {
-      await processImage(result.assets[0].uri);
+      await processImage(result.assets[0].uri, 'library');
     }
   }
 
@@ -76,24 +80,30 @@ export function AddScreen() {
         <Text style={[type.caption, { marginTop: 4, marginBottom: spacing.s }]}>
           {ocrReady ? t('add.scanSubtitle') : t('add.ocrUnavailable')}
         </Text>
-        {busy ? (
-          <View style={styles.busyRow}>
-            <ActivityIndicator color={colors.accent} />
-            <Text style={[type.body, { marginLeft: spacing.s }]}>{t('add.processing')}</Text>
+        {ocrReady && (
+          <View>
+            {/* Both buttons stay mounted while OCR runs: the spinner marks
+                which one is working, and the other is disabled rather than
+                removed, so the card does not change height mid-action. */}
+            <Button
+              label={t('add.takePhoto')}
+              onPress={scanWithCamera}
+              icon={<CameraIcon />}
+              loading={busy === 'camera'}
+              disabled={busy !== null}
+            />
+            <Button
+              label={t('add.fromLibrary')}
+              onPress={scanFromLibrary}
+              icon={<ImageIcon />}
+              variant="ghost"
+              loading={busy === 'library'}
+              disabled={busy !== null}
+            />
+            {busy !== null && (
+              <Text style={[type.caption, styles.busyNote]}>{t('add.processing')}</Text>
+            )}
           </View>
-        ) : (
-          ocrReady && (
-            <View style={styles.scanRow}>
-              <Pressable style={styles.scanButton} onPress={scanWithCamera}>
-                <Text style={styles.scanButtonLabel}>{t('add.takePhoto')}</Text>
-              </Pressable>
-              <Pressable style={[styles.scanButton, styles.scanButtonAlt]} onPress={scanFromLibrary}>
-                <Text style={[styles.scanButtonLabel, { color: colors.accent }]}>
-                  {t('add.fromLibrary')}
-                </Text>
-              </Pressable>
-            </View>
-          )
         )}
       </Card>
 
@@ -112,19 +122,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.m, paddingBottom: spacing.xl },
   title: { ...type.title, marginBottom: spacing.m },
-  scanRow: { flexDirection: 'row', gap: spacing.s },
-  scanButton: {
-    flex: 1,
-    backgroundColor: colors.accent,
-    borderRadius: radii.m,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  scanButtonAlt: {
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: colors.accent,
-  },
-  scanButtonLabel: { color: '#FFF', fontWeight: '600', fontSize: 15 },
-  busyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.s },
+  busyNote: { textAlign: 'center', marginTop: spacing.xs },
 });

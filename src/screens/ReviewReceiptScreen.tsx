@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, EmptyState, PrimaryButton } from '../components/ui';
+import { Button, Card, Chip, EmptyState, IconButton } from '../components/ui';
+import { SaveIcon, TrashIcon } from '../components/icons';
 import { colors, radii, spacing, type } from '../theme';
 import { t } from '../i18n';
 import { useApp } from '../state/AppContext';
@@ -125,34 +126,35 @@ export function ReviewReceiptScreen({ route, navigation }: Props) {
               <Text style={type.caption}>× {item.quantity}</Text>
             )}
             {item.suggestedProductId && (
-              <Pressable
-                style={[styles.matchBadge, !item.useSuggestion && styles.matchBadgeOff]}
-                onPress={() => updateItem(i, { useSuggestion: !item.useSuggestion })}
-              >
-                <Text
-                  style={[
-                    styles.matchText,
-                    !item.useSuggestion && { color: colors.textMuted },
-                  ]}
-                >
-                  {item.useSuggestion
+              <Chip
+                label={
+                  item.useSuggestion
                     ? t('review.matchedTo', { name: item.suggestedProductName })
-                    : t('review.newProduct')}
-                </Text>
-              </Pressable>
+                    : t('review.newProduct')
+                }
+                selected={item.useSuggestion}
+                onPress={() => updateItem(i, { useSuggestion: !item.useSuggestion })}
+                style={{ alignSelf: 'flex-start' }}
+              />
             )}
-            <Pressable onPress={() => removeItem(i)}>
-              <Text style={styles.remove}>{t('review.removeItem')}</Text>
-            </Pressable>
+            <IconButton
+              icon={<TrashIcon />}
+              onPress={() => removeItem(i)}
+              accessibilityLabel={t('review.removeItem')}
+              variant="danger"
+              style={{ alignSelf: 'flex-end' }}
+            />
           </Card>
         ))
       )}
 
       {items.length > 0 && (
-        <PrimaryButton
+        <Button
           label={t('review.saveAll', { count: items.length })}
           onPress={saveAll}
           disabled={!storeName.trim()}
+          icon={<SaveIcon />}
+          size="lg"
         />
       )}
     </ScrollView>
@@ -175,15 +177,4 @@ const styles = StyleSheet.create({
   },
   itemRow: { flexDirection: 'row', gap: spacing.s },
   priceInput: { width: 90, textAlign: 'right' },
-  matchBadge: {
-    backgroundColor: colors.accentSoft,
-    borderRadius: radii.s,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    marginTop: 6,
-    alignSelf: 'flex-start',
-  },
-  matchBadgeOff: { backgroundColor: colors.background },
-  matchText: { fontSize: 13, color: colors.accent },
-  remove: { color: colors.danger, fontSize: 13, marginTop: 8 },
 });
